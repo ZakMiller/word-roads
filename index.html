@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word roads</title>
+<meta name="description" content="Real word histories, drawn on a map. Follow twelve ancient words out into 39 languages, from Iceland to India and China.">
+<meta property="og:title" content="Word roads"><meta property="og:description" content="Real word histories, drawn on a map. Follow twelve ancient words out into 39 languages, from Iceland to India and China.">
+<meta name="claude:search" content="An etymology map from Iceland to India and China with twelve word families: tight, straight, twisted, fire, birth, standing, stranger, seeing, weaving, bear, wheel and honey. Each ancient root grows outward into many languages, and each road changes color as its meaning changes. Switch families, search for a word, play through 5,500 years, or zoom to one language and read every stop. A word history atlas and language family tree.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#08262c);--ink:light-dark(#0c2b32,#eefaf8);--soft:light-dark(#48636a,#a9c8c8);--line:light-dark(#cfdedd,#1f4b53);--band:light-dark(#0b4a55,#0a353d);--sea:light-dark(#a9d8d3,#0b3a43);--land:light-dark(#fff,#1c5660);--shade:light-dark(#74b3ad,#062329);--btn:light-dark(#e4f2f0,#15434c);
+--blue:light-dark(#1b57c4,#92bcff);--green:light-dark(#17703a,#7ddf9b);--purple:light-dark(#6d35b8,#cbaeff);--orange:light-dark(#9a4d00,#ffbd66);--red:light-dark(#c91f2e,#ff8f8a);--mark:light-dark(#fff0b3,#574a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,b,.w{font-family:"Source Serif 4",Georgia,serif}
+h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;margin:0}h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 8px}p{margin:0}
+header,#time,section{padding-inline:max(3vw,16px)}
+header{background:var(--band);color:#fff;padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 36px;align-items:end}
+header p{flex:1 1 320px;max-width:84ch}
+#intro{min-height:3em}
+#fams{flex:1 1 560px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#fams button{min-height:0;background:#ffffff1f;color:#fff;text-align:start;line-height:1.25;padding:7px 14px 8px}#fams button:hover{background:#ffffff38}#fams button[aria-pressed=true]{background:#fff;color:#0b4a55}
+#fams b{display:block;font-size:22px}#fams span{font-size:15px}
+#find{position:relative;flex:0 1 260px}#find label{font-size:15px;display:block;margin-bottom:2px}#q{width:100%;font:16px "Source Sans 3",system-ui,sans-serif;min-height:44px;border:0;border-radius:6px;padding:8px 12px;background:#fff;color:#0c2b32;color-scheme:light}
+#hits{position:absolute;z-index:3;left:0;right:0;top:100%;margin-top:4px;background:var(--bg);color:var(--ink);border-radius:6px;box-shadow:0 8px 24px #0006;overflow:hidden}#hits:empty{display:none}#hits button{display:block;width:100%;text-align:start;border-radius:0;background:none;line-height:1.25}#hits button:hover,#hits button:focus-visible{background:var(--btn)}#hits b{font-size:19px}#hits span{font-size:15px}#hits p{padding:12px 14px;font-size:15px}
+:focus-visible{outline-offset:2px}header :focus-visible{outline:3px solid #a9ece2}
+@media(min-width:1000px){header{display:grid;grid-template:"h p s" auto "f f f" auto/auto minmax(0,1fr) 260px;gap:14px 36px;align-items:center}h1{grid-area:h}#intro{grid-area:p}#fams{grid-area:f;grid-template-columns:repeat(6,minmax(0,1fr))}#fams button{padding-inline:11px 6px}#fams span{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#find{grid-area:s}}
+@media(max-width:600px){#fams{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;flex-basis:100%}#fams b{font-size:clamp(14px,4.2vw,17px)}#fams span{display:none}#fams button{min-height:44px;padding:4px;text-align:center}#find{flex:1 1 100%}}
+button{font:inherit;color:inherit;background:var(--btn);border:0;border-radius:6px;min-height:44px;padding:8px 14px;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#map{background:var(--sea);height:clamp(340px,64vh,680px);position:relative}#map svg{display:block;width:100%;height:100%}
+#map text{font:600 15px "Source Sans 3",system-ui,sans-serif;fill:var(--ink);stroke:var(--land);paint-order:stroke;stroke-linejoin:round}
+#map .f{font-family:"Source Serif 4",Georgia,serif;font-weight:700}#map .p{cursor:pointer}
+#back{position:absolute;left:max(3vw,16px);bottom:14px;background:var(--ink);color:var(--bg);font-weight:600}#back[hidden]{display:none}
+#time{background:var(--band);color:#fff;padding-block:12px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+#time button{background:#fff;color:#0b4a55;font-weight:600;min-width:92px}
+#time output{font:700 28px/1 "Source Serif 4",Georgia,serif;min-width:5em;font-variant-numeric:tabular-nums}
+#t{flex:1 1 220px;height:44px;margin:0;accent-color:#a9ece2}
+#key{padding:12px max(3vw,16px);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 20px;font-size:15px}#key span{display:flex;align-items:center;gap:7px}#key svg{width:28px;height:8px}
+#langs{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+#langs button{flex:1 1 max(150px,12%);background:var(--bg);border-radius:0;text-align:start;padding:9px 14px 10px;line-height:1.25;display:block;min-height:88px}
+#langs button:hover{background:var(--btn)}#langs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}#langs :focus-visible{outline-offset:-3px}
+#langs small{font-size:14px;display:block}#langs b{font-size:20px;display:block;overflow-wrap:anywhere}#langs .m{font-size:15px;font-weight:600;color:var(--k);display:block}#langs [aria-pressed=true] .m{color:inherit}
+@media(max-width:600px){#map{height:max(300px,74vw)}#langs button{padding-inline:16px;flex-basis:40%}}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.words:empty{display:none}.words button{font:700 19px "Source Serif 4",Georgia,serif}.words button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#ends{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:28px 24px;margin-top:24px}#ends h3{margin:0 0 8px;border-top:7px solid var(--k);padding-top:10px;font:700 21px/1.2 "Source Serif 4",Georgia,serif;color:var(--k)}
+#ends button{display:flex;gap:0 8px;flex-wrap:wrap;align-items:baseline;width:100%;background:none;padding:8px 0;text-align:start;border-radius:0;border-bottom:1px solid var(--line)}#ends button:hover{background:var(--btn)}#ends b{font-size:20px}#ends .en b{background:var(--mark);border-radius:4px;padding:0 6px;margin-left:-6px}#ends .en small{color:var(--ink);font-weight:600}#ends small{font-size:15px;color:var(--soft)}
+#split{margin-top:26px;font-size:18px;color:var(--ink)}#split b{font-size:20px}
+section{padding-block:clamp(28px,4vw,52px)}section>p{max-width:68ch;color:var(--soft)}
+#steps{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:26px 24px}
+#steps li{border-top:7px solid var(--k);padding-top:10px}#steps li.rec{border-top-style:dashed}
+#steps small{display:block;font-size:15px;color:var(--soft)}#steps b{display:block;font-size:29px;line-height:1.2;overflow-wrap:anywhere}#steps strong{display:block;color:var(--k);font-weight:600;line-height:1.3;margin:2px 0 6px}#steps p{font-size:16px;line-height:1.42}
+#steps li.later{opacity:.4}
+#doubt{background:light-dark(#e4f2f0,#0d333b)}#doubt dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 36px;margin:20px 0 0}#doubt dt{font:700 20px/1.25 "Source Serif 4",Georgia,serif;margin-bottom:4px}#doubt dd{margin:0}
+#src ul{columns:2 280px;column-gap:36px;padding-left:18px;margin:14px 0 0}#src li{break-inside:avoid;margin-bottom:6px}a{color:var(--blue)}
+</style></head><body>
+<header><h1>Word roads</h1><p id="intro"></p>
+<div id="fams" role="group" aria-label="Choose a word family"></div>
+<div id="find"><label for="q">Find a word</label><input id="q" type="search" autocomplete="off" placeholder="wrong, king, honey"><div id="hits"></div></div></header>
+<div id="map"><svg id="svg" role="img" aria-label="Map from Iceland to China with the road each word took"></svg><button id="back" hidden>Show every language</button></div>
+<div id="time"><button id="play">Play</button><output id="now" for="t"></output><input id="t" type="range" min="0" max="1000" value="1000" aria-label="Year"></div>
+<div id="key"></div>
+<div id="langs" role="group" aria-label="Choose a language"></div>
+<section id="road"><h2 id="rh"></h2><p id="rp"></p><div class="words" id="words" role="group" aria-label="Choose a word"></div><div id="ends"></div><ol id="steps"></ol><p id="split"></p></section>
+<section id="doubt"><h2>Where the experts disagree, or can’t know</h2><dl id="dl"></dl></section>
+<section id="src"><h2>Sources</h2><p>Word histories follow these entries. The Etymonline, Merriam-Webster, Dictionary.com, Oxford and Middle English Dictionary details came from search summaries, because those pages couldn’t be opened directly while this was made. They’re worth a second look.</p><ul id="links"></ul><p style="margin-top:14px">Coastlines, lakes and rivers: Natural Earth, public domain.</p></section>
+<script src="map.js"></script>
+<script src="tight.js"></script>
+<script src="straight.js"></script>
+<script src="twisted.js"></script>
+<script src="fire.js"></script>
+<script src="birth.js"></script>
+<script src="standing.js"></script>
+<script src="stranger.js"></script>
+<script src="seeing.js"></script>
+<script src="weaving.js"></script>
+<script src="bear.js"></script>
+<script src="wheel.js"></script>
+<script src="honey.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), svg = $('svg'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TODAY = 2026, TREE = {};
+for (const f of FAMILIES) for (const id in f.tree) { if (TREE[id]) console.error('two words share the id ' + id); TREE[id] = Object.assign(f.tree[id], { id, fam: f }); }
+const road = n => n.p ? [...road(TREE[n.p]), n] : [n];
+const same = (a, b) => a.at[0] === b.at[0] && a.at[1] === b.at[1];
+const col = n => `var(--${n.fam.kinds[n.c][2]})`;
+const slug = s => s.toLowerCase().replace(/ /g, '-');
+/* set by load(): everything about the family on show */
+let F, ALL, WORDS, LANGS, NAMES, ROOTS, legs;
+/* what is on show: nothing (every language), a language, or one word */
+const st = { fam: 'tight', lang: null, word: null, t: 1000 }; let seenL = '', raf = 0, cam = null, camRaf = 0;
+const AGES = [[0, -3600], [230, -400], [430, 850], [640, 1300], [1000, TODAY]];
+const yearOf = t => { for (let i = 1; i < AGES.length; i++) { const [a, p] = AGES[i - 1], [b, q] = AGES[i]; if (t <= b) return Math.round(p + (q - p) * (t - a) / (b - a)); } return TODAY; };
+const tell = y => y < 0 ? `${-y} BC` : y >= TODAY ? 'Today' : `AD ${Math.max(1, y)}`;
+const k = n => `style="--k:${col(n)}"`;
+const nowAt = (w, y) => road(w).filter(n => n.y <= y).pop() || road(w)[0];
+const chosen = () => st.word ? [TREE[st.word]] : st.lang ? LANGS[st.lang] : WORDS;
+
+/* one curve per parent and child in different places; curves between the same two places are fanned apart */
+function load(id) {
+  F = FAMILIES.find(f => f.id === id); ALL = Object.values(F.tree); WORDS = ALL.filter(n => n.word); ROOTS = ALL.filter(n => !n.p);
+  LANGS = {}; WORDS.forEach(w => (LANGS[w.lang] = LANGS[w.lang] || []).push(w));
+  NAMES = Object.keys(LANGS).sort((a, b) => (b === 'English') - (a === 'English') || a.localeCompare(b));
+  const pair = {}; legs = ALL.filter(n => n.p && !same(n, TREE[n.p])).map(b => { const a = TREE[b.p], key = a.at + '|' + b.at; (pair[key] = pair[key] || []).push(b.id); return { a, b, key }; });
+  for (const l of legs) {
+    const p = GEO.at(...l.a.at), q = GEO.at(...l.b.at), dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy), g = pair[l.key], i = g.indexOf(l.b.id) - (g.length - 1) / 2;
+    const bend = (dx < 0 ? -1 : 1) * L * .12 + i * Math.min(26, L * .09), m = [(p[0] + q[0]) / 2 - dy / L * bend, (p[1] + q[1]) / 2 + dx / L * bend];
+    l.p = p; l.q = q; l.pts = [...Array(41)].map((_, n) => { const t = n / 40, u = 1 - t; return [u * u * p[0] + 2 * u * t * m[0] + t * t * q[0], u * u * p[1] + 2 * u * t * m[1] + t * t * q[1]]; });
+    l.from = Math.max(l.a.y, l.b.y - (l.b.y < 0 ? 2200 : l.b.y < 1000 ? 420 : 160));
+  }
+  $('defs').innerHTML = legs.map(l => `<linearGradient id="g-${l.b.id}" gradientUnits="userSpaceOnUse" x1="${l.p[0]}" y1="${l.p[1]}" x2="${l.q[0]}" y2="${l.q[1]}"><stop offset=".25" style="stop-color:${col(l.a)}"/><stop offset=".8" style="stop-color:${col(l.b)}"/></linearGradient>`).join('');
+  $('intro').textContent = F.intro; seenL = '';
+  $('fams').innerHTML = FAMILIES.map(f => `<button data-f="${f.id}" aria-pressed="${f === F}"><b>${f.name}</b><span>${f.tease}</span></button>`).join('');
+  $('langs').innerHTML = NAMES.map(n => `<button data-l="${n}"></button>`).join('');
+  $('langs').style.setProperty('--n', NAMES.length);
+  $('key').innerHTML = Object.values(F.kinds).map(([n, , c]) => `<span style="--k:var(--${c})">${line('stroke-linecap="round"')}${n}</span>`).join('') + `<span>${line('stroke-dasharray="8 4"')}dashes: before the word was written down</span><span>${line('stroke-linecap="round" stroke-dasharray="0 9"')}dots: borrowed from another language</span>`;
+  $('dl').innerHTML = [...F.doubts,
+    ['Where the root was spoken', 'The steppe north of the Black Sea is the most widely accepted home. A 2025 study of ancient DNA puts an earlier stage near the Caucasus and the lower Volga, around 4400 to 4000 BC. Others argue for a homeland farther south.'],
+    ['The exact roads and dates', 'Each line only joins places where a language was spoken. Dates before writing are rough. For many words in modern languages the sources give no date, so the moment their line appears is a guess.']].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+  $('links').innerHTML = [...F.wiki.map(w => ['Wiktionary: ' + w.replace('Reconstruction:', '').replace('/', ' *'), 'https://en.wiktionary.org/wiki/' + encodeURI(w)]), ...F.links, ['Harvard Gazette on the 2025 homeland studies', 'https://news.harvard.edu/gazette/story/2025/02/landmark-studies-track-source-of-indo-european-languages']].map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join('');
+}
+const line = a => `<svg viewBox="0 0 28 8" aria-hidden="true"><path d="M3 4H25" stroke="var(--k,var(--ink))" stroke-width="5" ${a}/></svg>`;
+svg.innerHTML = `<defs id="defs"></defs><path d="${GEO.land}" transform="translate(3 5)" fill="var(--shade)"/><path d="${GEO.land}" fill="var(--land)" fill-rule="evenodd"/><path d="${GEO.lakes}" fill="var(--sea)"/><path d="${GEO.rivers}" fill="none" stroke="var(--sea)" stroke-width="1.3" vector-effect="non-scaling-stroke"/><g id="over"></g>`;
+
+/* the camera frames whatever is chosen, leaving room for labels */
+function aim() {
+  const w = svg.clientWidth || 800, h = svg.clientHeight || 500, small = w < 600;
+  const on = new Set(chosen().flatMap(n => road(n)).map(n => n.id)), pts = [...ROOTS.filter(n => on.has(n.id)).map(n => GEO.at(...n.at)), ...legs.filter(l => on.has(l.b.id)).flatMap(l => l.pts)];
+  let x0 = Math.min(...pts.map(p => p[0])), x1 = Math.max(...pts.map(p => p[0])), y0 = Math.min(...pts.map(p => p[1])), y1 = Math.max(...pts.map(p => p[1]));
+  const px = small ? 30 : 110, py = small ? 40 : 56, z = Math.min(Math.max((x1 - x0) / (w - 2 * px), (y1 - y0) / (h - 2 * py), 620 / w), (GEO.box[2] - GEO.box[0]) / w, (GEO.box[3] - GEO.box[1]) / h), W = w * z, H = h * z;
+  const fit = (c, s, a, b) => Math.max(a, Math.min(b - s, c - s / 2));
+  return [fit((x0 + x1) / 2, W, GEO.box[0], GEO.box[2]), fit((y0 + y1) / 2, H, GEO.box[1], GEO.box[3]), W, H];
+}
+function moveCam(jump) {
+  cancelAnimationFrame(camRaf); const to = aim(), from = cam;
+  if (jump || calm || !from) { cam = to; svg.setAttribute('viewBox', cam.join(' ')); drawMap(); return; }
+  const t0 = performance.now(), tick = n => { const t = Math.max(0, Math.min(1, (n - t0) / 800)), e = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2; cam = to.map((v, i) => from[i] + (v - from[i]) * e); svg.setAttribute('viewBox', cam.join(' ')); drawMap(); if (t < 1) camRaf = requestAnimationFrame(tick); };
+  camRaf = requestAnimationFrame(tick);
+}
+const pen = document.createElement('canvas').getContext('2d');
+const wide = (s, f) => { pen.font = f; return pen.measureText(s).width; };
+function drawMap() {
+  if (!cam) return;
+  const w = svg.clientWidth || 800, z = cam[2] / w, y = yearOf(st.t), small = w < 600, every = !st.lang;
+  const on = new Set(chosen().flatMap(n => road(n)).map(n => n.id)), X = p => [(p[0] - cam[0]) / z, (p[1] - cam[1]) / z];
+  let h = ''; const tips = [], [rx, ry] = GEO.at(...P.root);
+  h += `<ellipse cx="${rx}" cy="${ry}" rx="100" ry="60" fill="var(--blue)" opacity=".13"/>`;
+  for (const l of legs.filter(l => y > l.from).sort((a, b) => on.has(a.b.id) - on.has(b.b.id))) {
+    const lit = on.has(l.b.id), n = Math.max(2, Math.ceil(41 * Math.min(1, (y - l.from) / Math.max(1, l.b.y - l.from)))), d = 'M' + l.pts.slice(0, n).map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L'), t = (lit ? every ? 3.2 : st.word ? 5.5 : 4.4 : 1.2) * z;
+    if (!lit) { h += `<path d="${d}" fill="none" stroke="var(--soft)" stroke-width="${t}" opacity=".28"/>`; continue; }
+    const dash = l.b.loan ? `stroke-linecap="round" stroke-dasharray="0 ${t * 1.9}"` : l.a.rec ? `stroke-dasharray="${t * 2.4} ${t * 1.1}"` : 'stroke-linecap="round"';
+    h += `<path d="${d}" fill="none" stroke="var(--land)" stroke-width="${t + 2.4 * z}" stroke-linecap="round" opacity=".75"/><path d="${d}" fill="none" stroke="url(#g-${l.b.id})" stroke-width="${t}" ${dash}/>`;
+    if (n < 41) tips.push([l.pts[n - 1], col(l.b)]);
+  }
+  /* one pin per place, showing the latest word there */
+  const pins = {}; ALL.filter(n => on.has(n.id) && (n.y <= y || !n.p && n.y < -3400)).forEach(n => { const q = pins[n.at]; if (!q || !n.p || q.p && (n.main || (!q.main && n.y >= q.y))) pins[n.at] = n; });
+  const list = Object.values(pins), size = small ? 13 : 15, size0 = small ? 16 : every ? 19 : 22, placed = [], spots = list.map(n => X(GEO.at(...n.at)));
+  h += tips.map(([e, c]) => `<circle cx="${e[0]}" cy="${e[1]}" r="${5.5 * z}" fill="${c}" stroke="var(--land)" stroke-width="${2 * z}"/>`).join('');
+  h += list.map(n => { const [a, b] = GEO.at(...n.at); return `<circle ${n.word ? `class="p" data-w="${n.id}"` : ''} cx="${a}" cy="${b}" r="${(n.word || !every ? 6 : 4) * z}" fill="${col(n)}" stroke="var(--land)" stroke-width="${2.2 * z}"/>`; }).join('');
+  const W = cam[2] / z, H = cam[3] / z;
+  for (const n of list.sort((a, b) => !b.p - !a.p || !!b.main - !!a.main || (b.lang === 'English') - (a.lang === 'English') || !!b.word - !!a.word || a.y - b.y)) {
+    const [x, yy] = X(GEO.at(...n.at)), hub = every && n.p && !n.word && st.t >= 1000, form = hub ? '' : n.say || n.form, sub = hub ? n.lang.replace(/^(Medieval|Late|New|Middle|Old(?= French)) /, '') : every ? (n.p ? n.lang : `${ROOTS.length > 2 ? '' : ROOTS.length > 1 ? 'a root: ' : 'the root: '}“${n.short || F.short}”`) : st.word && !small && n.mean.length < 34 ? n.mean : n.lang;
+    if (hub && small) continue;
+    const two = hub || !(small && every), big = hub ? 0 : size0, ww = Math.max(wide(form, `700 ${big}px "Source Serif 4",Georgia,serif`), two ? wide(sub, `600 ${size}px "Source Sans 3",system-ui,sans-serif`) : 0), hh = big + (two ? size * 1.1 : 0);
+    for (const [ax, ay, far = 0] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1], [1, 1, 7], [-1, 1, 7], [1, -1, 7], [-1, -1, 7], [0, 1, 7], [0, -1, 7]]) {
+      const g = (ax && ay ? 5 : 11) + far, l = ax > 0 ? x + g : ax < 0 ? x - g - ww : x - ww / 2, t = ay > 0 ? yy + g : ay < 0 ? yy - g - hh : yy - hh / 2, box = [l, t, l + ww, t + hh];
+      if (l < 4 || t < 4 || box[2] > W - 4 || box[3] > H - 4 || placed.some(b => l < b[2] + 3 && b[0] < box[2] + 3 && t < b[3] && b[1] < box[3]) || spots.some(([u, v]) => u > l - 5 && u < box[2] + 5 && v > t - 3 && v < box[3] + 3 && !(u === x && v === yy))) continue;
+      placed.push(box); const an = ax > 0 ? 'start' : ax < 0 ? 'end' : 'middle', tx = cam[0] + (ax > 0 ? l : ax < 0 ? box[2] : x) * z, ty = v => cam[1] + v * z, a = `${n.word ? `class="p" data-w="${n.id}"` : ''}`;
+      h += `<g ${a}><text class="f" text-anchor="${an}" x="${tx}" y="${ty(t + big * .82)}" style="fill:${col(n)};font-size:${big * z}px;stroke-width:${4 * z}px">${form}</text>${two ? `<text text-anchor="${an}" x="${tx}" y="${ty(t + big + size * .82)}" style="font-size:${size * z}px;stroke-width:${3.6 * z}px">${sub}</text>` : ''}</g>`; break;
+    }
+  }
+  $('over').innerHTML = h;
+}
+function drawLangs() {
+  const y = yearOf(st.t), state = NAMES.map(n => LANGS[n].map(w => nowAt(w, y).id)).join() + st.lang; if (state === seenL) return; seenL = state;
+  for (const b of $('langs').children) {
+    const ws = LANGS[b.dataset.l], lead = ws.find(w => w.main) || ws[0], s = nowAt(lead, y);
+    b.setAttribute('aria-pressed', st.lang === b.dataset.l); b.style.setProperty('--k', col(s));
+    b.innerHTML = `<small>${b.dataset.l}${ws.length > 1 ? `, ${ws.length} words` : ''}</small><b>${s.form}</b><span class="m">${s.mean}</span>`;
+  }
+}
+const quote = n => `<b style="color:${col(n)}">${n.say && n.lang !== 'Greek' ? n.say : n.form}</b>`;
+function relatives(w) {
+  const mine = road(w).map(n => n.id); let best = [], at = null;
+  for (const o of WORDS) { if (o.lang === w.lang) continue; const meet = road(o).map(n => n.id).filter(i => mine.includes(i)), d = meet.length; if (!at || d > at.d) { at = { d, id: meet[d - 1] }; best = [o]; } else if (d === at.d) best.push(o); }
+  const m = at.id && TREE[at.id]; if (!m) return 'No other language here shares its road.';
+  const names = best.slice(0, 5).map(o => `${o.lang} ${quote(o)} (${o.mean})`), said = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+  return m.p ? `Closest relatives in other languages: ${said}. They share this road as far as ${m.lang} ${quote(m)}.` : 'No other language here shares its road. It split off at the root itself.';
+}
+function drawRoad() {
+  const y = yearOf(st.t), one = st.word && TREE[st.word], ws = st.lang ? LANGS[st.lang] : [];
+  $('back').hidden = !st.lang;
+  $('rh').textContent = one ? `The road to ${one.lang} “${one.form}”` : st.lang ? `${ws.length} roads to ${st.lang}` : F.title;
+  $('rp').textContent = one ? '' : st.lang ? 'Choose a word to follow it stop by stop.' : F.text;
+  $('rp').hidden = !!one;
+  $('words').innerHTML = ws.length > 1 ? ws.map(w => `<button data-w="${w.id}" aria-pressed="${st.word === w.id}">${w.form}</button>`).join('') : '';
+  $('ends').innerHTML = one ? '' : Object.entries(F.kinds).map(([c, [, head]]) => { const g = (st.lang ? ws : WORDS).filter(w => w.c === c).sort((a, b) => (b.lang === 'English') - (a.lang === 'English')); return g.length ? `<div ${k(g[0])}><h3>${head}</h3>${g.map(w => `<button ${w.lang === 'English' && !st.lang ? 'class="en"' : ''} data-w="${w.id}"><b>${w.form}</b><small>${st.lang ? '' : w.lang + ', '}${w.mean}</small></button>`).join('')}</div>` : ''; }).join('');
+  $('steps').innerHTML = one ? road(one).map(s => `<li class="${s.rec ? 'rec' : ''} ${s.y > y ? 'later' : ''}" ${k(s)}><small>${s.when} · ${s.lang}${s.loan ? ', borrowed' : ''}</small><b>${s.form}</b>${s.say ? `<small>said ${s.say}</small>` : ''}<strong>${s.mean}</strong><p>${s.note}</p></li>`).join('') : '';
+  $('split').innerHTML = one ? relatives(one) : '';
+}
+function draw() { const s = tell(yearOf(st.t)); $('now').textContent = s; $('t').value = st.t; $('t').setAttribute('aria-valuetext', s); drawMap(); drawLangs(); }
+function pick(fam, lang, word, push) {
+  if (!F || F.id !== fam) load(fam);
+  st.fam = fam; st.lang = lang; st.word = word || (lang && LANGS[lang].length === 1 ? LANGS[lang][0].id : null);
+  if (push) try { history.replaceState(null, '', '#' + fam + (lang ? '-' + slug(lang) + (st.word && LANGS[lang].length > 1 ? '-' + st.word : '') : '')); } catch { }
+  draw(); drawRoad(); moveCam();
+}
+const go = id => pick(TREE[id].fam.id, TREE[id].lang, id, true);
+const toMap = () => $('map').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+function stop() { cancelAnimationFrame(raf); raf = 0; $('play').textContent = 'Play'; }
+function play() {
+  if (raf) return stop();
+  if (st.t >= 1000) st.t = 0;
+  $('play').textContent = 'Pause'; let last = performance.now(), seen = '';
+  const tick = n => { st.t = Math.min(1000, st.t + Math.max(0, Math.min(100, n - last)) / 1000 * 52); last = n; draw();
+    if (st.word) { const m = road(TREE[st.word]).filter(s => s.y <= yearOf(st.t)).length; if (m !== seen) { seen = m; drawRoad(); } }
+    if (st.t >= 1000) return stop(); raf = requestAnimationFrame(tick); };
+  raf = requestAnimationFrame(tick);
+}
+$('play').onclick = play;
+$('back').onclick = () => { pick(st.fam, null, null, true); $('play').focus({ preventScroll: true }); };
+$('t').oninput = e => { stop(); st.t = +e.target.value; draw(); if (st.word) drawRoad(); };
+$('langs').onclick = e => { const b = e.target.closest('button'); if (b) { const l = b.dataset.l; pick(st.fam, st.lang === l ? null : l, null, true); const r = svg.getBoundingClientRect(); if (r.top < -r.height * .4) toMap(); } };
+svg.onclick = e => { const g = e.target.closest('[data-w]'); if (g) st.lang ? go(g.dataset.w) : pick(st.fam, TREE[g.dataset.w].lang, null, true); };
+$('road').onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; const top = !!b.closest('#ends'); go(b.dataset.w); if (top) toMap(); };
+$('fams').onclick = e => { const b = e.target.closest('button'); if (b) { const f = b.dataset.f; pick(f, null, null, true); document.querySelector(`#fams [data-f=${f}]`).focus({ preventScroll: true }); } };
+/* search every family, by word, spoken form, or language; accents don't matter */
+const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), EVERY = Object.values(TREE).filter(n => n.word);
+$('q').oninput = () => {
+  const q = plain($('q').value.trim()); if (!q) return void ($('hits').innerHTML = '');
+  const score = n => { const f = [n.form, n.say || ''].map(plain); return f.includes(q) ? 0 : f.some(x => x.startsWith(q)) ? 1 : f.some(x => x.includes(q)) ? 2 : plain(n.lang).startsWith(q) ? 3 : plain(n.mean).includes(q) ? 4 : 9; };
+  const hits = EVERY.map(n => [score(n) + (n.lang === 'English' ? -.5 : 0), n]).filter(([s]) => s < 8).sort((a, b) => a[0] - b[0]).slice(0, 7);
+  $('hits').innerHTML = hits.map(([, n]) => `<button data-w="${n.id}"><b>${n.form}</b> <span>${n.lang}, ${n.mean}</span></button>`).join('') || '<p>That word isn’t on the map yet.</p>';
+};
+const shut = () => { $('hits').innerHTML = ''; };
+$('q').onkeydown = e => { if (e.key === 'Enter') $('hits').querySelector('button')?.click(); if (e.key === 'Escape') shut(); if (e.key === 'ArrowDown') { e.preventDefault(); $('hits').querySelector('button')?.focus(); } };
+$('hits').onkeydown = e => { const b = document.activeElement; if (e.key === 'ArrowDown') { e.preventDefault(); b.nextElementSibling?.focus(); } if (e.key === 'ArrowUp') { e.preventDefault(); (b.previousElementSibling || $('q')).focus(); } if (e.key === 'Escape') { shut(); $('q').focus(); } };
+$('hits').onclick = e => { const b = e.target.closest('button'); if (b) { shut(); $('q').value = ''; st.t = 1000; stop(); go(b.dataset.w); toMap(); } };
+addEventListener('pointerdown', e => { if (!e.target.closest('#find')) shut(); });
+/* links like #straight, #tight-swedish or #twisted-english-wrong; links from earlier versions still work */
+function fromHash() {
+  let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch { } if (!h) return null;
+  if (h === 'all' || h === 'cousins') return ['tight', null, null];
+  if (TREE[h]?.word && !FAMILIES.some(f => f.id === h)) return [TREE[h].fam.id, TREE[h].lang, h];
+  const f = FAMILIES.find(f => h === f.id || h.startsWith(f.id + '-')), fam = f || FAMILIES[0]; if (f) h = h.slice(f.id.length + 1); if (!h) return [fam.id, null, null];
+  const langs = [...new Set(Object.values(fam.tree).filter(n => n.word).map(n => n.lang))].sort((a, b) => b.length - a.length);
+  for (const n of langs) { const s = slug(n); if (h === s) return [fam.id, n, null]; if (h.startsWith(s + '-')) { const w = TREE[h.slice(s.length + 1)]; return [fam.id, n, w?.word && w.lang === n && w.fam === fam ? w.id : null]; } }
+  return f ? [fam.id, null, null] : null;
+}
+addEventListener('hashchange', () => { const h = fromHash(); if (h) pick(...h); });
+const ro = new ResizeObserver(() => F && moveCam(true)); ro.observe(svg);
+document.fonts?.ready.then(drawMap);
+const hot = window.claude?.hot; hot?.snapshot?.(() => ({ ...st }));
+const start = d => { let at = [FAMILIES.some(f => f.id === d?.fam) ? d.fam : 'tight', null, null]; const w = TREE[d?.word]; if (w?.word && w.fam.id === at[0]) at = [at[0], w.lang, w.id]; else if (d?.lang && Object.values(TREE).some(n => n.word && n.lang === d.lang && n.fam.id === at[0])) at[1] = d.lang; if (typeof d?.t === 'number') st.t = d.t; pick(...(fromHash() || at)); moveCam(true); };
+hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+</script>
+</body></html>
